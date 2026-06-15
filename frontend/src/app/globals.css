@@ -1,0 +1,315 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #fefefe;
+  /* light background */
+  --bg-secondary: #f8fafc;
+  /* card backgrounds */
+  --bg-hover: #e2e8f0;
+  /* hover state */
+  --brand: #34d399;
+  /* pastel mint green */
+  --brand-light: #6ee7b7;
+  --interact: #60a5fa;
+  /* pastel blue */
+  --text-primary: #1e293b;
+  --text-muted: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── LIGHT-THEME TEXT OVERRIDES ─────────────────────────────────────────────
+   All pages/components were originally written for a dark theme and use
+   `text-white`, `text-slate-300`, `text-slate-400`, etc.  Instead of editing
+   every single .tsx file, we override those Tailwind utilities at the CSS
+   level so that they map to readable colors on the light background.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+@layer utilities {
+  /* white text → dark slate for readability on light bg */
+  .text-white {
+    color: #1e293b !important;
+  }
+
+  /* slate-300 was used for body text in dark mode → medium dark */
+  .text-slate-300 {
+    color: #334155 !important;
+  }
+
+  /* slate-400 was used for muted/secondary text → medium gray */
+  .text-slate-400 {
+    color: #64748b !important;
+  }
+
+  /* slate-500 was used for timestamps etc → slightly lighter muted */
+  .text-slate-500 {
+    color: #94a3b8 !important;
+  }
+
+  /* slate-600 used for faint icons/text */
+  .text-slate-600 {
+    color: #94a3b8 !important;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #34d399;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4ade80;
+}
+
+@layer components {
+  /* Glass card — light theme: white card with subtle shadow & border */
+  .glass-card {
+    @apply bg-white border border-slate-200 rounded-2xl shadow-sm;
+  }
+
+  .glass-card-hover {
+    @apply glass-card hover:border-brand-500/40 hover:shadow-md transition-all duration-200;
+  }
+
+  /* Sports green gradient */
+  .gradient-brand {
+    background: linear-gradient(135deg, #22C55E 0%, #16a34a 100%);
+  }
+
+  /* Green-to-blue gradient text for logo */
+  .gradient-text {
+    background: linear-gradient(135deg, #22C55E, #3B82F6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-card {
+    @apply glass-card p-4 flex flex-col gap-1 hover:scale-105 transition-transform duration-200 cursor-default;
+  }
+
+  /* Nav items — light theme */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all duration-150 text-sm font-medium cursor-pointer;
+  }
+
+  .nav-item-active {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-brand-700 bg-brand-50 border border-brand-200 text-sm font-medium cursor-pointer;
+  }
+
+  /* Primary = green */
+  .btn-primary {
+    @apply px-4 py-2 rounded-xl text-sm font-semibold bg-brand-500 hover:bg-brand-600 active:scale-95 transition-all duration-150;
+  }
+
+  /* Force button text to stay white (on colored bg) */
+  .btn-primary,
+  .btn-secondary {
+    color: #ffffff !important;
+  }
+
+  /* Secondary = blue */
+  .btn-secondary {
+    @apply px-4 py-2 rounded-xl text-sm font-semibold bg-interact-500 hover:bg-interact-600 active:scale-95 transition-all duration-150;
+  }
+
+  /* Input field — light theme */
+  .input-field {
+    @apply w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 placeholder-slate-400 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/30 transition-all duration-150 text-sm;
+    color: #1e293b !important;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  /* Profile dropdown — light theme */
+  .dropdown-menu {
+    @apply absolute right-0 top-full mt-2 w-52 bg-white border border-slate-200 rounded-2xl shadow-xl py-1.5 z-50 animate-scale-in;
+  }
+
+  .dropdown-item {
+    @apply flex items-center gap-3 px-4 py-2.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all duration-150 cursor-pointer;
+  }
+}
+
+/* ─── Elements that MUST keep white text (over colored/gradient backgrounds) ─ */
+.gradient-brand,
+.gradient-brand *,
+.bg-brand-500,
+.bg-brand-600,
+.bg-brand-700,
+.bg-interact-500,
+.bg-interact-600,
+.bg-red-500,
+.bg-red-400,
+[class*="bg-gradient-to-r"] {
+  color: #ffffff !important;
+}
+
+/* Badges text should stay visible */
+.badge {
+  color: inherit !important;
+}
+
+/* Keep the Zap icon white inside gradient-brand containers */
+.gradient-brand .text-white {
+  color: #ffffff !important;
+}
+
+/* Keep avatar initials white */
+.gradient-brand {
+  color: #ffffff !important;
+}
+
+/* Animations */
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.15s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Chart override for light theme */
+.recharts-text {
+  fill: #64748b !important;
+}
+
+.recharts-cartesian-axis-line {
+  stroke: #e2e8f0 !important;
+}
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: #e2e8f0 !important;
+}
+
+/* ─── Navbar — light theme override ──────────────────────────────────────── */
+header.fixed {
+  background-color: rgba(254, 254, 254, 0.95) !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+/* ─── Right panel / sidebar card inner elements ──────────────────────────── */
+.bg-slate-700\/50,
+.bg-slate-700 {
+  background-color: #f1f5f9 !important;
+}
+
+/* dropdown border dividers */
+.border-white\/5,
+.border-white\/8,
+.border-white\/10 {
+  border-color: #e2e8f0 !important;
+}
+
+/* Select elements in scouts/filters */
+select option {
+  background-color: #ffffff;
+  color: #1e293b;
+}
+
+/* ─── Login / Register pages — keep dark backgrounds ─────────────────────── */
+.bg-surface-900 {
+  background-color: var(--bg-primary);
+}
+
+/* Auth pages gradient overlay */
+.from-brand-950\/50 {
+  --tw-gradient-from: rgba(6, 78, 59, 0.05);
+}
+
+/* Ensure red error text stays red */
+.text-red-400 {
+  color: #f87171 !important;
+}
+
+.text-red-300 {
+  color: #fca5a5 !important;
+}
+
+/* Keep brand colors readable */
+.text-brand-400 {
+  color: #059669 !important;
+}
+
+.text-brand-500 {
+  color: #10b981 !important;
+}
+
+.text-brand-700 {
+  color: #047857 !important;
+}
+
+.text-amber-400 {
+  color: #d97706 !important;
+}
+
+/* Keep text visible on glass-card comment bg */
+.bg-surface-800\/50 {
+  background-color: #f1f5f9 !important;
+}
